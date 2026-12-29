@@ -111,7 +111,7 @@ jobs:
               raise SystemExit("Could not locate Current Streak label")
 
           before = svg[:label_match.start()]
-          number_match = list(re.finditer(r'>\\s*(\\d+)\\s*<', before))
+          number_match = list(re.finditer(r'>\s*(\d+)\s*<', before))
           if number_match:
               value_match = number_match[-1]
               start, end = value_match.span(1)
