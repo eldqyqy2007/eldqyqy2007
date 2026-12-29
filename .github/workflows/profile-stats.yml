@@ -111,13 +111,20 @@ jobs:
               raise SystemExit("Could not locate Current Streak label")
 
           before = svg[:label_match.start()]
-          number_match = list(re.finditer(r'>\s*(\d+)\s*<', before))
-          if not number_match:
-              raise SystemExit("Could not locate Current Streak value")
-
-          value_match = number_match[-1]
-          start, end = value_match.span(1)
-          svg = svg[:start] + str(current) + svg[end:]
+          number_match = list(re.finditer(r'>\\s*(\\d+)\\s*<', before))
+          if number_match:
+              value_match = number_match[-1]
+              start, end = value_match.span(1)
+              svg = svg[:start] + str(current) + svg[end:]
+              print(f"Current Streak updated: {current}")
+          else:
+              # Keep the upstream SVG unchanged if its markup changes.
+              # This preserves the card design and prevents this optional
+              # text replacement from failing the entire workflow.
+              print(
+                  "Warning: could not locate the Current Streak number; "
+                  "keeping the original streak card unchanged."
+              )
 
           with open("profile/streak.svg", "w", encoding="utf-8") as f:
               f.write(svg)
